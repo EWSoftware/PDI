@@ -35,7 +35,7 @@ namespace PDIWinFormsTest
 	/// <summary>
 	/// This form is used to test the recurrence class and the recurrence editor dialog box
 	/// </summary>
-	public partial class RRuleTestForm : System.Windows.Forms.Form
+	internal sealed partial class RRuleTestForm : System.Windows.Forms.Form
 	{
         #region Constructor
         //=====================================================================
@@ -147,7 +147,7 @@ namespace PDIWinFormsTest
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event arguments</param>
-        private void RRuleTestForm_Closed(object sender, EventArgs e)
+        private void RRuleTestForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             Recurrence.Holidays.Clear();
         }

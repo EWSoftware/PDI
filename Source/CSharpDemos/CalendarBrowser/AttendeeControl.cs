@@ -30,7 +30,7 @@ namespace CalendarBrowser
     /// <summary>
     /// This is used to edit the Attendees property collection
     /// </summary>
-    public partial class AttendeeControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+    internal sealed partial class AttendeeControl : EWSoftware.PDI.Windows.Forms.BrowseControl
     {
         #region Constructor
         //=====================================================================
@@ -98,7 +98,7 @@ namespace CalendarBrowser
         /// <param name="e">The event arguments</param>
         private void RoleStatus_Format(object? sender, ConvertEventArgs e)
         {
-            ComboBox c = (ComboBox)(((Binding)sender!).Control);
+            ComboBox c = (ComboBox)((Binding)sender!).Control!;
             int idx;
 
             if(e.Value == null)
@@ -121,7 +121,7 @@ namespace CalendarBrowser
         /// <param name="e">The event arguments</param>
         private void RoleStatus_Parse(object? sender, ConvertEventArgs e)
         {
-            ComboBox c = (ComboBox)(((Binding)sender!).Control);
+            ComboBox c = (ComboBox)((Binding)sender!).Control!;
 
             if(c.SelectedIndex != -1)
                 e.Value = c.Items[c.SelectedIndex];

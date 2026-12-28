@@ -29,7 +29,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This is used to edit a calendar object's attachment properties
 	/// </summary>
-	public partial class AttachmentsControl : UserControl
+	internal sealed partial class AttachmentsControl : UserControl
 	{
         #region Private data members
         //=====================================================================

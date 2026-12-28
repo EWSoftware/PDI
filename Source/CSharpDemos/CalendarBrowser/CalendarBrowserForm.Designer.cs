@@ -397,7 +397,7 @@ namespace CalendarBrowser
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "vCalendar/iCalendar Browser";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.CalendarBrowserForm_Closing);
+            this.FormClosing += this.CalendarBrowserForm_FormClosing;
             this.mnuMain.ResumeLayout(false);
             this.mnuMain.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCalendar)).EndInit();

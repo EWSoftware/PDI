@@ -285,7 +285,7 @@ namespace PDIWinFormsTest
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Test Time Zone Features";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.VTimeZoneTestForm_Closing);
+            this.FormClosing += this.VTimeZoneTestForm_FormClosing;
             this.Load += new System.EventHandler(this.VTimeZoneTestForm_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);

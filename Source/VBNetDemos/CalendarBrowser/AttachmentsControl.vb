@@ -162,7 +162,7 @@ Public Partial Class AttachmentsControl
             Else
                 Using fs As New FileStream(txtFilename.Text, FileMode.Open, FileAccess.Read)
                     Dim byData As Byte() = New Byte(CType(fs.Length - 1, Integer)) {}
-                    fs.Read(byData, 0, byData.Length)
+                    Dim v = fs.Read(byData, 0, byData.Length)
 
                     a.ValueLocation = ValLocValue.Binary
                     a.SetAttachmentBytes(byData)

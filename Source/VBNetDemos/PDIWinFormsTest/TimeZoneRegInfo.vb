@@ -29,10 +29,10 @@ Imports EWSoftware.PDI
 Imports EWSoftware.PDI.Objects
 Imports EWSoftware.PDI.Properties
 
-Public NotInheritable Class TimeZoneRegInfo
+Friend NotInheritable Class TimeZoneRegInfo
 
     ' This is used to represent a system date/time in the time zone registry structure
-    <StructLayout(LayoutKind.Sequential, Pack:=2)> _
+    <StructLayout(LayoutKind.Sequential, Pack:=2)>
     Private Structure SYSTEMTIME
         Public wYear As Int16
         Public wMonth As Int16
@@ -87,13 +87,13 @@ Public NotInheritable Class TimeZoneRegInfo
     End Structure
 
     ' This represents time zone information for area.  The information is retrieved from the registry.
-    <StructLayout(LayoutKind.Sequential, Pack:=2)> _
+    <StructLayout(LayoutKind.Sequential, Pack:=2)>
     Private Structure TIMEZONE
         Public nBias As Int32
-        public nStandardBias As Int32
-        public nDaylightBias As Int32
-        public standardDate As SYSTEMTIME
-        public daylightDate As SYSTEMTIME
+        Public nStandardBias As Int32
+        Public nDaylightBias As Int32
+        Public standardDate As SYSTEMTIME
+        Public daylightDate As SYSTEMTIME
 
         Public Shared Function FromRegistry(oTZI As Object) As TIMEZONE
             Dim byTZI As Byte() = CType(oTZI, Byte())
@@ -105,7 +105,7 @@ Public NotInheritable Class TimeZoneRegInfo
                 buffer = Marshal.AllocHGlobal(size)
 
                 Marshal.Copy(byTZI, 0, buffer, size)
-                tzi = DirectCast(Marshal.PtrToStructure(buffer, GetType(TIMEZONE)), TIMEZONE)
+                tzi = Marshal.PtrToStructure(Of TIMEZONE)(buffer)
 
             Finally
                 If buffer <> IntPtr.Zero Then
@@ -221,7 +221,7 @@ Public NotInheritable Class TimeZoneRegInfo
         End Using
 
         ' Put the time zones in sorted order
-        VCalendar.TimeZones.Sort(true)
+        VCalendar.TimeZones.Sort(True)
     End Sub
 
 End Class

@@ -2,8 +2,8 @@
 ' System  : EWSoftware PDI Demonstration Applications
 ' File    : AssemblyInfo.cs
 ' Author  : Eric Woodruff  (Eric@EWoodruff.us)
-' Updated : 01/09/2025
-' Note    : Copyright 2004-2025, Eric Woodruff, All rights reserved
+' Updated : 12/28/2026
+' Note    : Copyright 2004-2026, Eric Woodruff, All rights reserved
 '
 ' PDI library demos common assembly attributes
 '
@@ -26,7 +26,7 @@ Imports System.Runtime.InteropServices
 ' General assembly information
 <Assembly: AssemblyProduct("EWSoftware Personal Data Interchange Library")>
 <Assembly: AssemblyCompany("Eric Woodruff")>
-<Assembly: AssemblyCopyright("Copyright \xA9 2003-2021, Eric Woodruff, All Rights Reserved")>
+<Assembly: AssemblyCopyright("Copyright \xA9 2003-2026, Eric Woodruff, All Rights Reserved")>
 <Assembly: AssemblyCulture("")>
 #If DEBUG
 <Assembly: AssemblyConfiguration("Debug")>
@@ -50,5 +50,5 @@ Imports System.Runtime.InteropServices
 '      Day of release
 '      Revision (typically zero unless multiple releases are made on the same day)
 '
-<Assembly: AssemblyVersion("2025.1.9.0")>
-<Assembly: AssemblyFileVersion("25.1.9.0")>
+<Assembly: AssemblyVersion("2026.12.28.0")>
+<Assembly: AssemblyFileVersion("26.12.28.0")>

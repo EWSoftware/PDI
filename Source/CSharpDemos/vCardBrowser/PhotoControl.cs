@@ -31,7 +31,7 @@ namespace vCardBrowser
 	/// <summary>
 	/// A user control for editing vCard photo and logo properties
 	/// </summary>
-	public partial class PhotoControl : System.Windows.Forms.UserControl
+	internal sealed partial class PhotoControl : System.Windows.Forms.UserControl
     {
         #region Private data members
         //=====================================================================

@@ -33,7 +33,7 @@ namespace EWSoftware.PDI
     /// <summary>
 	/// This class can be used to create a set of VTimeZone components from time zone information in the registry
 	/// </summary>
-	public static class TimeZoneRegInfo
+	internal static class TimeZoneRegInfo
 	{
         #region Win32 SYSTEMTIME structure
         //=====================================================================
@@ -122,7 +122,7 @@ namespace EWSoftware.PDI
 
                     Marshal.Copy(tziBytes, 0, buffer, size);
 
-                    tzi = (TIMEZONE)Marshal.PtrToStructure(buffer, typeof(TIMEZONE))!;
+                    tzi = Marshal.PtrToStructure<TIMEZONE>(buffer);
                 }
                 finally
                 {

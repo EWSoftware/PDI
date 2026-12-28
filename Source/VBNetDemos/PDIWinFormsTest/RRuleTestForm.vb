@@ -130,8 +130,8 @@ Public Partial Class RRuleTestForm
     ''' </summary>
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event arguments</param>
-    Private Sub RRuleTestForm_Closed(ByVal sender As Object, _
-      ByVal e As System.EventArgs) Handles MyBase.Closed
+    Private Sub RRuleTestForm_Closed(ByVal sender As Object,
+      ByVal e As FormClosedEventArgs) Handles MyBase.FormClosed
         ' Clear the recurrence holiday collection so that it doesn't inadvertently affect the other test forms
         Recurrence.Holidays.Clear()
     End Sub

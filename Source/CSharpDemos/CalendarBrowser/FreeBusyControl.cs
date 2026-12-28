@@ -31,7 +31,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This is used to edit the Free/Busy property collection
 	/// </summary>
-	public partial class FreeBusyControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+	internal sealed partial class FreeBusyControl : EWSoftware.PDI.Windows.Forms.BrowseControl
 	{
         #region Constructor
         //=====================================================================
@@ -110,7 +110,7 @@ namespace CalendarBrowser
         {
             this.ErrorProvider.Clear();
 
-            FreeBusyPropertyCollection freebusys = (FreeBusyPropertyCollection)this.BindingSource.DataSource;
+            FreeBusyPropertyCollection freebusys = (FreeBusyPropertyCollection)this.BindingSource.DataSource!;
 
             foreach(FreeBusyProperty fb in freebusys)
             {
@@ -221,7 +221,7 @@ namespace CalendarBrowser
         /// <param name="e">The event arguments</param>
         private void DateTime_Format(object? sender, ConvertEventArgs e)
         {
-            DateTimePicker dtp = (DateTimePicker)(((Binding)sender!).Control);
+            DateTimePicker dtp = (DateTimePicker)((Binding)sender!).Control!;
             DateTime date = (DateTime)e.Value!;
 
             if(date == DateTime.MinValue)
@@ -240,7 +240,7 @@ namespace CalendarBrowser
         /// <param name="e">The event arguments</param>
         void DateTime_Parse(object? sender, ConvertEventArgs e)
         {
-            DateTimePicker dtp = (DateTimePicker)(((Binding)sender!).Control);
+            DateTimePicker dtp = (DateTimePicker)((Binding)sender!).Control!;
 
             if(!dtp.Checked)
                 e.Value = DateTime.MinValue;

@@ -24,7 +24,7 @@ using System.Windows.Forms;
 
 namespace CalendarBrowser
 {
-    public partial class AboutDlg : System.Windows.Forms.Form
+    internal sealed partial class AboutDlg : System.Windows.Forms.Form
     {
         #region Constructor
         //=====================================================================

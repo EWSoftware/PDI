@@ -41,8 +41,8 @@ Public Partial Class VTimeZoneDlg
     ''' </summary>
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event parameters</param>
-    Private Sub VTimeZoneDlg_Closing(sender As Object, _
-      e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+    Private Sub VTimeZoneDlg_Closing(sender As Object,
+      e As FormClosingEventArgs) Handles MyBase.FormClosing
         ' Ignore on cancel
         If Me.DialogResult = System.Windows.Forms.DialogResult.Cancel Then
             Return

@@ -31,7 +31,7 @@
     <FrameworkVersion>.NET Framework 4.8</FrameworkVersion>
     <HelpTitle>EWSoftware.PDI Namespace Documentation</HelpTitle>
     <CopyrightHref>https://github.com/EWSoftware/PDI</CopyrightHref>
-    <CopyrightText>[v{%40HelpFileVersion}] Copyright \xA9 2003-2025, Eric Woodruff, All Rights Reserved</CopyrightText>
+    <CopyrightText>[v{%40HelpFileVersion}] Copyright \xA9 2003-2026, Eric Woodruff, All Rights Reserved</CopyrightText>
     <FeedbackEMailAddress>Eric%40EWoodruff.us</FeedbackEMailAddress>
     <PresentationStyle>Themed2026</PresentationStyle>
     <SyntaxFilters>Standard</SyntaxFilters>
@@ -51,7 +51,7 @@
       <NamespaceSummaryItem name="EWSoftware.PDI.Web.Design" isDocumented="True">Personal Data Interchange ASP.NET web server control designers developed by Eric Woodruff.</NamespaceSummaryItem>
       <NamespaceSummaryItem name="EWSoftware.PDI.Windows.Forms" isDocumented="True">Personal Data Interchange Windows Forms controls developed by Eric Woodruff.</NamespaceSummaryItem>
     </NamespaceSummaries>
-    <HelpFileVersion>2025.1.9.0</HelpFileVersion>
+    <HelpFileVersion>2026.12.28.0</HelpFileVersion>
     <ApiFilter />
     <PlugInConfigurations>
       <PlugInConfig id="Output Deployment" enabled="True">
@@ -198,6 +198,7 @@
     <None Include="Content\UsageNotes\SpecCompliance.md" />
     <None Include="Content\UsageNotes\UsageNotes.md" />
     <None Include="Content\License.md" />
+    <None Include="Content\VersionHistory\v2026.12.28.0.md" />
     <None Include="Content\Welcome.md" />
     <None Include="Content\Donate.md" />
     <None Include="Content\VersionHistory\v1.0.0.0.md" />

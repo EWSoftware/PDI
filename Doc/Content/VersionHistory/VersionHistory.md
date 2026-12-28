@@ -11,6 +11,7 @@ Library** over the life of the project.
 ## Version History
 Select a version below to see a description of its changes.
 
+- [](@v2026.12.28.0)
 - [](@54933123-5d15-4a68-b3b4-53e6a583ee01)
 - [](@d1d9a1d2-7495-457e-9095-880ab00515a3)
 - [](@3ebeed58-ecb5-475f-93c1-c9e0098ac5a0)

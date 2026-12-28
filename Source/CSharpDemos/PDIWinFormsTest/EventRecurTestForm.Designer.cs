@@ -200,7 +200,7 @@ namespace PDIWinFormsTest
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Test Calendar Event Recurrence";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.EventRecurTestForm_Closing);
+            this.FormClosing += this.EventRecurTestForm_FormClosing;
             this.Load += new System.EventHandler(this.EventRecurTestForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

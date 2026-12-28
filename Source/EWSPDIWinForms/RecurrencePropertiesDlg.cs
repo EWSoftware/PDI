@@ -2,9 +2,8 @@
 // System  : EWSoftware.PDI Windows Forms Controls
 // File    : RecurrencePropertiesDlg.cs
 // Author  : Eric Woodruff  (Eric@EWoodruff.us)
-// Updated : 11/23/2018
-// Note    : Copyright 2004-2018, Eric Woodruff, All rights reserved
-// Compiler: Visual C#
+// Updated : 12/28/2026
+// Note    : Copyright 2004-2026, Eric Woodruff, All rights reserved
 //
 // This is used to add or edit recurrence object information
 //
@@ -19,6 +18,7 @@
 //===============================================================================================================
 
 using System;
+using System.ComponentModel;
 
 namespace EWSoftware.PDI.Windows.Forms
 {
@@ -36,6 +36,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// </summary>
         /// <remarks>If hidden, the Week Start Day combo box will not be visible and a default week start day
         /// will be used in all recurrences edited by the control.</remarks>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool ShowWeekStartDay
         {
             get => rpRecurrence.ShowWeekStartDay;
@@ -48,6 +49,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// </summary>
         /// <remarks>If hidden, the check box will not be visible and the option will be set to true in all
         /// recurrences edited by the control.</remarks>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool ShowCanOccurOnHoliday
         {
             get => rpRecurrence.ShowCanOccurOnHoliday;
@@ -61,6 +63,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// <remarks>If hidden, only basic patterns similar to those in Microsoft Outlook can be created.  When
         /// edited, all advanced options currently in effect will be lost and the pattern will be made to conform
         /// to the simple options available for the currently selected frequency.</remarks>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool ShowAdvanced
         {
             get => rpRecurrence.ShowAdvanced;
@@ -75,6 +78,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// created (yearly, monthly, weekly, and daily).  If set to a recurrence with a pattern higher than the
         /// maximum, all options currently in effect will be lost and the pattern will be made to conform to the
         /// simple pattern for the maximum allowed pattern.</remarks>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public RecurFrequency MaximumPattern
         {
             get => rpRecurrence.MaximumPattern;
@@ -87,6 +91,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// </summary>
         /// <remarks>If visible (the default), the end time can also be set for the "End by Date" option.  If not
         /// visible, the time value on the "End by Date" option will always be 12:00am.</remarks>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool ShowEndTime
         {
             get => rpRecurrence.ShowEndTime;

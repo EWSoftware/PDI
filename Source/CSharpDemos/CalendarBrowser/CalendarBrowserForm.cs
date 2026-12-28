@@ -37,7 +37,7 @@ namespace CalendarBrowser
     /// This application demonstrates loading, saving, and managing a vCalendar or iCalendar file including how
     /// to edit the properties on the various components.
     /// </summary>
-    public partial class CalendarBrowserForm : Form
+    internal sealed partial class CalendarBrowserForm : Form
     {
         #region Private data members
         //=====================================================================
@@ -214,7 +214,7 @@ namespace CalendarBrowser
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event arguments</param>
-        private void CalendarBrowserForm_Closing(object sender, CancelEventArgs e)
+        private void CalendarBrowserForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             if(wasModified && MessageBox.Show("Do you want to discard your changes to the current calendar?",
               "Discard Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
@@ -864,7 +864,7 @@ namespace CalendarBrowser
 
             if(e.RowIndex > -1 && (e.ColumnIndex == 0 || e.ColumnIndex == 1))
             {
-                cm = (CurrencyManager)dgvCalendar.BindingContext![dgvCalendar.DataSource];
+                cm = (CurrencyManager)dgvCalendar.BindingContext![dgvCalendar.DataSource!];
                 item = cm.List[e.RowIndex]!;
 
                 if(e.ColumnIndex == 0)
@@ -950,7 +950,7 @@ namespace CalendarBrowser
 
                     using var b = new SolidBrush(foreColor);
                     
-                    e.Graphics!.DrawString(columnText, e.CellStyle.Font, b, e.CellBounds, sf);
+                    e.Graphics!.DrawString(columnText, e.CellStyle.Font!, b, e.CellBounds, sf);
 
                     e.Handled = true;
                 }

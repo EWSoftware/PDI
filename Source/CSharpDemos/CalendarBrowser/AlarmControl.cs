@@ -32,7 +32,7 @@ namespace CalendarBrowser
     /// <summary>
     /// This is used to edit the Alarm property collection
     /// </summary>
-    public partial class AlarmControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+    internal sealed partial class AlarmControl : EWSoftware.PDI.Windows.Forms.BrowseControl
     {
         #region Private data members
         //=====================================================================
@@ -117,7 +117,7 @@ namespace CalendarBrowser
 
             this.ErrorProvider.Clear();
 
-            VAlarmCollection alarms = (VAlarmCollection)this.BindingSource.DataSource;
+            VAlarmCollection alarms = (VAlarmCollection)this.BindingSource.DataSource!;
 
             foreach(VAlarm a in alarms)
             {
@@ -187,7 +187,7 @@ namespace CalendarBrowser
 
             // Get attendees and attachments
             currentAlarm.Attendees.Clear();
-            currentAlarm.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource);
+            currentAlarm.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource!);
             ucAttachments.GetValues(currentAlarm.Attachments);
         }
 
@@ -244,7 +244,7 @@ namespace CalendarBrowser
         /// <param name="e">The event arguments</param>
         private void BindingSource_PositionChanged(object? sender, EventArgs e)
         {
-            VAlarm? newItem = (VAlarm)this.BindingSource.Current;
+            VAlarm? newItem = (VAlarm)this.BindingSource.Current!;
 
             // If all deleted, ignore it
             if(newItem == null)

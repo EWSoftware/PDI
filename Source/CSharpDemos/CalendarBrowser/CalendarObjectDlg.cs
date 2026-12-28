@@ -32,7 +32,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This is used to edit a calendar object's properties (VEvent, VToDo, or a VJournal component)
 	/// </summary>
-	public partial class CalendarObjectDlg : System.Windows.Forms.Form
+	internal sealed partial class CalendarObjectDlg : System.Windows.Forms.Form
 	{
         #region Private data members
         //=====================================================================
@@ -391,7 +391,7 @@ namespace CalendarBrowser
 
                 // Attendees
                 e.Attendees.Clear();
-                e.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource);
+                e.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource!);
 
                 // Recurrences and exceptions.
                 ucRecurrences.GetValues(e.RecurrenceRules, e.RecurDates);
@@ -402,7 +402,7 @@ namespace CalendarBrowser
 
                 // Get alarms
                 e.Alarms.Clear();
-                e.Alarms.CloneRange((VAlarmCollection)ucAlarms.BindingSource.DataSource);
+                e.Alarms.CloneRange((VAlarmCollection)ucAlarms.BindingSource.DataSource!);
 
                 // Miscellaneous
                 if(txtLatitude.Text.Length != 0 || txtLongitude.Text.Length != 0)
@@ -414,7 +414,7 @@ namespace CalendarBrowser
                     e.GeographicPosition.Latitude = e.GeographicPosition.Longitude = 0.0F;
 
                 e.RequestStatuses.Clear();
-                e.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource);
+                e.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource!);
 
                 e.Url.Value = txtUrl.Text;
                 e.Comment.Value = txtComments.Text;
@@ -472,7 +472,7 @@ namespace CalendarBrowser
 
                 // Attendees
                 td.Attendees.Clear();
-                td.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource);
+                td.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource!);
 
                 // Recurrences and exceptions.
                 ucRecurrences.GetValues(td.RecurrenceRules, td.RecurDates);
@@ -483,7 +483,7 @@ namespace CalendarBrowser
 
                 // Get alarms
                 td.Alarms.Clear();
-                td.Alarms.CloneRange((VAlarmCollection)ucAlarms.BindingSource.DataSource);
+                td.Alarms.CloneRange((VAlarmCollection)ucAlarms.BindingSource.DataSource!);
 
                 // Miscellaneous
                 if(txtLatitude.Text.Length != 0 || txtLongitude.Text.Length != 0)
@@ -495,7 +495,7 @@ namespace CalendarBrowser
                     td.GeographicPosition.Latitude = td.GeographicPosition.Longitude = 0.0F;
 
                 td.RequestStatuses.Clear();
-                td.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource);
+                td.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource!);
 
                 td.Url.Value = txtUrl.Text;
                 td.Comment.Value = txtComments.Text;
@@ -533,7 +533,7 @@ namespace CalendarBrowser
 
                 // Attendees
                 j.Attendees.Clear();
-                j.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource);
+                j.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource!);
 
                 // Recurrences and exceptions.
                 ucRecurrences.GetValues(j.RecurrenceRules, j.RecurDates);
@@ -544,7 +544,7 @@ namespace CalendarBrowser
 
                 // Miscellaneous
                 j.RequestStatuses.Clear();
-                j.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource);
+                j.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource!);
 
                 j.Url.Value = txtUrl.Text;
                 j.Comment.Value = txtComments.Text;
@@ -673,7 +673,7 @@ namespace CalendarBrowser
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event parameters</param>
-        private void CalendarObjectDlg_Closing(object sender, CancelEventArgs e)
+        private void CalendarObjectDlg_FormClosing(object sender, FormClosingEventArgs e)
         {
             // Ignore on cancel
             if(this.DialogResult == DialogResult.Cancel)

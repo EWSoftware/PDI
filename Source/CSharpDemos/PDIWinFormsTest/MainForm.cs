@@ -25,7 +25,7 @@ namespace PDIWinFormsTest
 	/// <summary>
 	/// This implements the main menu form and the application entry point
 	/// </summary>
-	public partial class MainForm : System.Windows.Forms.Form
+	internal sealed partial class MainForm : System.Windows.Forms.Form
 	{
         #region Main program entry point
         //=====================================================================

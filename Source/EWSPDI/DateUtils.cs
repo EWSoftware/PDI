@@ -2,8 +2,8 @@
 // System  : Personal Data Interchange Classes
 // File    : DateUtils.cs
 // Author  : Eric Woodruff  (Eric@EWoodruff.us)
-// Updated : 01/02/2025
-// Note    : Copyright 2003-2025, Eric Woodruff, All rights reserved
+// Updated : 12/28/2026
+// Note    : Copyright 2003-2026, Eric Woodruff, All rights reserved
 //
 // This file contains a sealed class that contains various helpful date utility methods used by other classes in
 // the PDI library.
@@ -49,12 +49,12 @@ namespace EWSoftware.PDI
         //=====================================================================
 
         /// <summary>
-        /// This can be used to explicitly convert a <see cref="System.DayOfWeek"/> value to a <see cref="DaysOfWeek"/>
+        /// This can be used to explicitly convert a <see cref="DayOfWeek"/> value to a <see cref="DaysOfWeek"/>
         /// value.
         /// </summary>
         /// <param name="dow">The <c>DayOfWeek</c> value to convert</param>
         /// <returns>Returns the <c>DayOfWeek</c> value as a <c>DaysOfWeek</c> value</returns>
-        public static DaysOfWeek ToDaysOfWeek(System.DayOfWeek dow)
+        public static DaysOfWeek ToDaysOfWeek(DayOfWeek dow)
         {
             DaysOfWeek d;
 
@@ -97,7 +97,7 @@ namespace EWSoftware.PDI
         }
 
         /// <summary>
-        /// This can be used to explicitly convert a <see cref="DaysOfWeek"/> value to a <see cref="System.DayOfWeek"/>
+        /// This can be used to explicitly convert a <see cref="DaysOfWeek"/> value to a <see cref="DayOfWeek"/>
         /// value.
         /// </summary>
         /// <param name="days">The <c>DaysOfWeek</c> value to convert</param>
@@ -551,6 +551,13 @@ namespace EWSoftware.PDI
             // If it gets 53 and there aren't 53 weeks in the year, set it to week 1 of the next year
             if(week == 53 && DateUtils.WeeksInYear(weekDate.Year, dow) != 53)
                 week = 1;
+            else
+            {
+                // If the week date is less than the first week of the year, it is part of the last week of the
+                // prior year.
+                if(weekDate < week1)
+                    week = DateUtils.WeeksInYear(weekDate.Year - 1, dow);
+            }
 
             return week;
         }

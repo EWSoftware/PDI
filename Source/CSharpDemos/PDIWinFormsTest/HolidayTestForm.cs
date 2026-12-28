@@ -30,7 +30,7 @@ namespace PDIWinFormsTest
 	/// <summary>
 	/// This form is used to test the holiday collection class
 	/// </summary>
-	public partial class HolidayTestForm : System.Windows.Forms.Form
+	internal sealed partial class HolidayTestForm : System.Windows.Forms.Form
 	{
         #region Constructor
         //=====================================================================

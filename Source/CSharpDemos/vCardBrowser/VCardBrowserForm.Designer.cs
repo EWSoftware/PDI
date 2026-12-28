@@ -393,7 +393,7 @@ namespace vCardBrowser
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "vCard Browser";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.VCardBrowserForm_Closing);
+            this.FormClosing += this.VCardBrowserForm_FormClosing;
             this.mnuMain.ResumeLayout(false);
             this.mnuMain.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCards)).EndInit();

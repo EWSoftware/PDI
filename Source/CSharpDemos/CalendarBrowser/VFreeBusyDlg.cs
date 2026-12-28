@@ -32,7 +32,7 @@ namespace CalendarBrowser
 	/// <summary>
     /// This is used to edit a VFreeBusy object's properties
 	/// </summary>
-	public partial class VFreeBusyDlg : System.Windows.Forms.Form
+	internal sealed partial class VFreeBusyDlg : System.Windows.Forms.Form
 	{
         #region Private data members
         //=====================================================================
@@ -166,13 +166,13 @@ namespace CalendarBrowser
             // For the collections, we'll clear the existing items and copy the modified items from the browse
             // control binding sources.
             fb.Attendees.Clear();
-            fb.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource);
+            fb.Attendees.CloneRange((AttendeePropertyCollection)ucAttendees.BindingSource.DataSource!);
 
             fb.FreeBusy.Clear();
-            fb.FreeBusy.CloneRange((FreeBusyPropertyCollection)ucFreeBusy.BindingSource.DataSource);
+            fb.FreeBusy.CloneRange((FreeBusyPropertyCollection)ucFreeBusy.BindingSource.DataSource!);
 
             fb.RequestStatuses.Clear();
-            fb.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource);
+            fb.RequestStatuses.CloneRange((RequestStatusPropertyCollection)ucRequestStatus.BindingSource.DataSource!);
 
             // Set the time zone in the object after getting all the data.  The "Set" method will not modify the
             // date/times like the "Apply" method does.
@@ -268,7 +268,7 @@ namespace CalendarBrowser
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event parameters</param>
-        private void VFreeBusyDlg_Closing(object sender, CancelEventArgs e)
+        private void VFreeBusyDlg_FormClosing(object sender, FormClosingEventArgs e)
         {
             // Ignore on cancel
             if(this.DialogResult == DialogResult.Cancel)

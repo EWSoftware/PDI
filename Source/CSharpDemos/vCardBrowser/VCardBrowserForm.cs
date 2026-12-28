@@ -38,7 +38,7 @@ namespace vCardBrowser
 	/// This application demonstrates loading, saving, and managing a set of vCards including how to edit the
     /// various vCard properties.
 	/// </summary>
-	public partial class VCardBrowserForm : System.Windows.Forms.Form
+	internal sealed partial class VCardBrowserForm : System.Windows.Forms.Form
 	{
         #region Private data members
         //=====================================================================
@@ -174,7 +174,7 @@ namespace vCardBrowser
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event arguments</param>
-        private void VCardBrowserForm_Closing(object sender, CancelEventArgs e)
+        private void VCardBrowserForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             if(wasModified && MessageBox.Show("Do you want to discard your changes to the current vCards?",
               "Discard Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
@@ -521,7 +521,7 @@ namespace vCardBrowser
 
                 using var b = new SolidBrush(foreColor);
 
-                e.Graphics!.DrawString(version, e.CellStyle.Font, b, e.CellBounds, sf);
+                e.Graphics!.DrawString(version, e.CellStyle.Font!, b, e.CellBounds, sf);
 
                 e.Handled = true;
             }

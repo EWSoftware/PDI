@@ -217,7 +217,7 @@ namespace EWSoftware.PDI.Windows.Forms
             this.MinimizeBox = false;
             this.Name = "HolidayPropertiesDlg";
             this.ShowInTaskbar = false;
-            this.Closing += this.HolidayPropertiesDlg_Closing;
+            this.FormClosing += this.HolidayPropertiesDlg_FormClosing;
             ((System.ComponentModel.ISupportInitialize)epErrors).EndInit();
             ((System.ComponentModel.ISupportInitialize)udcOffset).EndInit();
             ((System.ComponentModel.ISupportInitialize)udcDayOfMonth).EndInit();

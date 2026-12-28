@@ -19,6 +19,7 @@
 ' 05/21/2007  EFW  Converted for use with .NET 2.0
 '================================================================================================================
 
+Imports System.ComponentModel
 Imports System.Globalization
 
 Imports EWSoftware.PDI
@@ -27,7 +28,7 @@ Imports EWSoftware.PDI.Objects
 ''' <summary>
 ''' This form is used for editing time zone information
 ''' </summary>
-Public Partial Class TimeZoneListDlg
+Partial Public Class TimeZoneListDlg
     Inherits System.Windows.Forms.Form
 
     Private timeZones As VTimeZoneCollection
@@ -49,11 +50,13 @@ Public Partial Class TimeZoneListDlg
     ''' <summary>
     ''' Get or set the currently loaded calendar
     ''' </summary>
+    <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
     Public Property CurrentCalendar As VCalendar
 
     ''' <summary>
     ''' Set or get the modified state
     ''' </summary>
+    <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
     Public Property Modified As Boolean
 
     ''' <summary>

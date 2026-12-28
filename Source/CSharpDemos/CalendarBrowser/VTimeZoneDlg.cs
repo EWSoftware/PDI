@@ -19,7 +19,6 @@
 //===============================================================================================================
 
 using System;
-using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -30,7 +29,7 @@ namespace CalendarBrowser
 	/// <summary>
     /// This is used to edit a VTimeZone object's properties
 	/// </summary>
-	public partial class VTimeZoneDlg : System.Windows.Forms.Form
+	internal sealed partial class VTimeZoneDlg : System.Windows.Forms.Form
 	{
         #region Private data members
         //=====================================================================
@@ -88,7 +87,7 @@ namespace CalendarBrowser
             // For the collection, we'll clear the existing items and copy the modified items from the browse
             // control binding source.
             tz.ObservanceRules.Clear();
-            tz.ObservanceRules.CloneRange((ObservanceRuleCollection)ucRules.BindingSource.DataSource);
+            tz.ObservanceRules.CloneRange((ObservanceRuleCollection)ucRules.BindingSource.DataSource!);
         }
         #endregion
 
@@ -100,7 +99,7 @@ namespace CalendarBrowser
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event parameters</param>
-        private void VTimeZoneDlg_Closing(object sender, CancelEventArgs e)
+        private void VTimeZoneDlg_FormClosing(object sender, FormClosingEventArgs e)
         {
             // Ignore on cancel
             if(this.DialogResult == DialogResult.Cancel)

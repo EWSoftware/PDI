@@ -2,8 +2,8 @@
 // System  : Personal Data Interchange Classes
 // File    : AssemblyInfo.cs
 // Author  : Eric Woodruff  (Eric@EWoodruff.us)
-// Updated : 01/09/2025
-// Note    : Copyright 2004-2025, Eric Woodruff, All rights reserved
+// Updated : 12/28/2026
+// Note    : Copyright 2004-2026, Eric Woodruff, All rights reserved
 //
 // PDI library common assembly attributes
 //
@@ -56,10 +56,10 @@ using System.Runtime.InteropServices;
 //
 // This is used to set the assembly file version.  This will change with each new release.  MSIs only support a
 // Major value between 0 and 255 so we drop the century from the year on this one.
-[assembly: AssemblyFileVersion("25.1.9.0")]
+[assembly: AssemblyFileVersion("28.12.28.0")]
 
 // Common product version
 //
 // This may contain additional text to indicate Alpha or Beta states.  The version number will always match the
 // file version above but includes the century on the year.
-[assembly: AssemblyInformationalVersion("2025.1.9.0")]
+[assembly: AssemblyInformationalVersion("2028.12.28.0")]

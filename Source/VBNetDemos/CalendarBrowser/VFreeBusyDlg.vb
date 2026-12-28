@@ -123,8 +123,8 @@ Public Partial Class VFreeBusyDlg
     End Sub
 
     ' Validate the information on exit if OK was clicked.
-    Private Sub VFreeBusyDlg_Closing(sender As Object, _
-      e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+    Private Sub VFreeBusyDlg_Closing(sender As Object,
+      e As FormClosingEventArgs) Handles MyBase.FormClosing
         Dim d As Duration
 
         ' Ignore on cancel

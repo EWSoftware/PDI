@@ -32,7 +32,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This is used to edit the Observance Rule property collection
 	/// </summary>
-	public partial class ObservanceRuleControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+	internal sealed partial class ObservanceRuleControl : EWSoftware.PDI.Windows.Forms.BrowseControl
 	{
         #region Private data members
         //=====================================================================
@@ -223,7 +223,7 @@ namespace CalendarBrowser
         /// <param name="e">The event arguments</param>
         private void BindingSource_PositionChanged(object? sender, EventArgs e)
         {
-            ObservanceRule newItem = (ObservanceRule)this.BindingSource.Current;
+            ObservanceRule newItem = (ObservanceRule)this.BindingSource.Current!;
             int hours, minutes;
 
             // If all deleted, ignore it

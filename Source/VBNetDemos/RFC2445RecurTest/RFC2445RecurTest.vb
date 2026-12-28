@@ -20,6 +20,8 @@
 ' 10/22/2004  EFW  Created the code
 '================================================================================================================
 
+#Disable Warning CA1861
+
 Imports EWSoftware.PDI
 Imports EWSoftware.PDI.Objects
 Imports EWSoftware.PDI.Properties

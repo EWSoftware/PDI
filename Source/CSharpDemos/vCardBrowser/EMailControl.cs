@@ -30,7 +30,7 @@ namespace vCardBrowser
 	/// <summary>
 	/// A user control for editing vCard e-mail addresses
 	/// </summary>
-	public partial class EMailControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+	internal sealed partial class EMailControl : EWSoftware.PDI.Windows.Forms.BrowseControl
     {
         #region Private data members
         //=====================================================================
@@ -132,7 +132,7 @@ namespace vCardBrowser
         /// <param name="e">The event arguments</param>
         private void CheckBox_Format(object? sender, ConvertEventArgs e)
         {
-            CheckBox cb = (CheckBox)((Binding)sender!).Control;
+            CheckBox cb = (CheckBox)((Binding)sender!).Control!;
             EMailTypes checkType = (EMailTypes)cb.Tag!;
             EMailTypes emailTypes = (EMailTypes)e.Value!;
 
@@ -146,8 +146,8 @@ namespace vCardBrowser
         /// <param name="e">The event arguments</param>
         private void CheckBox_Parse(object? sender, ConvertEventArgs e)
         {
-            EMailProperty email = (EMailProperty)this.BindingSource.Current;
-            CheckBox cb = (CheckBox)((Binding)sender!).Control;
+            EMailProperty email = (EMailProperty)this.BindingSource.Current!;
+            CheckBox cb = (CheckBox)((Binding)sender!).Control!;
             EMailTypes checkType = (EMailTypes)cb.Tag!;
 
             if(cb.Checked)
@@ -157,7 +157,7 @@ namespace vCardBrowser
 
             // Only one address can be the preferred address
             if(checkType == EMailTypes.Preferred)
-                ((EMailPropertyCollection)this.BindingSource.DataSource).SetPreferred(email);
+                ((EMailPropertyCollection)this.BindingSource.DataSource!).SetPreferred(email);
         }
 
         /// <summary>

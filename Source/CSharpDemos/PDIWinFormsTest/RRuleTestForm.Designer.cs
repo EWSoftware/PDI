@@ -195,7 +195,7 @@ namespace PDIWinFormsTest
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Test Recurrence Rule Parsing and Generation";
-            this.Closed += new System.EventHandler(this.RRuleTestForm_Closed);
+            this.FormClosed += this.RRuleTestForm_FormClosed;
             this.Load += new System.EventHandler(this.RRuleTestForm_Load);
             this.groupBox1.ResumeLayout(false);
             this.ResumeLayout(false);

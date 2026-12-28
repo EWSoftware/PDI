@@ -848,7 +848,7 @@ namespace vCardBrowser
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Edit vCard Properties";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.VCardPropertiesDlg_Closing);
+            this.FormClosing += this.VCardPropertiesDlg_FormClosing;
             this.tabInfo.ResumeLayout(false);
             this.pgName.ResumeLayout(false);
             this.pgName.PerformLayout();

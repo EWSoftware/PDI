@@ -24,7 +24,7 @@ using System.Windows.Forms;
 
 namespace vCardBrowser
 {
-    public partial class AboutDlg : Form
+    internal sealed partial class AboutDlg : Form
     {
         #region Constructor
         //=====================================================================

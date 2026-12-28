@@ -184,7 +184,7 @@ Partial Public Class CalendarBrowserForm
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event arguments</param>
     Private Sub CalendarBrowserForm_Closing(sender As Object,
-      e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+      e As FormClosingEventArgs) Handles MyBase.FormClosing
         If wasModified = True AndAlso MessageBox.Show("Do you want to discard your changes to the current calendar?",
           "Discard Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) =
           System.Windows.Forms.DialogResult.No Then

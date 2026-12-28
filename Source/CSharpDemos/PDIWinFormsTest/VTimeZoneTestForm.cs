@@ -33,7 +33,7 @@ namespace PDIWinFormsTest
 	/// <summary>
 	/// This form is used to test the time zone classes and methods
 	/// </summary>
-	public partial class VTimeZoneTestForm : System.Windows.Forms.Form
+	internal sealed partial class VTimeZoneTestForm : System.Windows.Forms.Form
 	{
         #region Constructor
         //=====================================================================
@@ -83,7 +83,7 @@ namespace PDIWinFormsTest
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event arguments</param>
-        private void VTimeZoneTestForm_Closing(object sender, CancelEventArgs e)
+        private void VTimeZoneTestForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             VCalendar.TimeZones.Clear();
         }

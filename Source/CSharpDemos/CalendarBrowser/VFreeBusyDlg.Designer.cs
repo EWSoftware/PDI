@@ -365,7 +365,7 @@ namespace CalendarBrowser
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Free/Busy Properties";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.VFreeBusyDlg_Closing);
+            this.FormClosing += this.VFreeBusyDlg_FormClosing;
             this.tabInfo.ResumeLayout(false);
             this.pgGeneral.ResumeLayout(false);
             this.pgGeneral.PerformLayout();

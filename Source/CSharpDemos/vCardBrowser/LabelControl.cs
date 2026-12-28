@@ -30,7 +30,7 @@ namespace vCardBrowser
 	/// <summary>
 	/// A user control for editing vCard mailing labels
 	/// </summary>
-	public partial class LabelControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+	internal sealed partial class LabelControl : EWSoftware.PDI.Windows.Forms.BrowseControl
 	{
         #region Constructor
         //=====================================================================
@@ -123,7 +123,7 @@ namespace vCardBrowser
         /// <param name="e">The event arguments</param>
         private void CheckBox_Format(object? sender, ConvertEventArgs e)
         {
-            CheckBox cb = (CheckBox)((Binding)sender!).Control;
+            CheckBox cb = (CheckBox)((Binding)sender!).Control!;
             AddressTypes checkType = (AddressTypes)cb.Tag!;
             AddressTypes addrTypes = (AddressTypes)e.Value!;
 
@@ -137,8 +137,8 @@ namespace vCardBrowser
         /// <param name="e">The event arguments</param>
         private void CheckBox_Parse(object? sender, ConvertEventArgs e)
         {
-            LabelProperty l = (LabelProperty)this.BindingSource.Current;
-            CheckBox cb = (CheckBox)((Binding)sender!).Control;
+            LabelProperty l = (LabelProperty)this.BindingSource.Current!;
+            CheckBox cb = (CheckBox)((Binding)sender!).Control!;
             AddressTypes checkType = (AddressTypes)cb.Tag!;
 
             if(cb.Checked)
@@ -148,7 +148,7 @@ namespace vCardBrowser
 
             // Only one address can be the preferred address
             if(checkType == AddressTypes.Preferred)
-                ((LabelPropertyCollection)this.BindingSource.DataSource).SetPreferred(l);
+                ((LabelPropertyCollection)this.BindingSource.DataSource!).SetPreferred(l);
         }
 
         /// <summary>

@@ -155,7 +155,7 @@ namespace CalendarBrowser
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Time Zone Properties";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.VTimeZoneDlg_Closing);
+            this.FormClosing += this.VTimeZoneDlg_FormClosing;
             this.grpObRules.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.epErrors)).EndInit();
             this.ResumeLayout(false);

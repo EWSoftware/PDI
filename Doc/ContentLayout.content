@@ -10,7 +10,7 @@
     <Topic id="6836dc6c-6dbe-4620-a968-3e6744a2dc9c" visible="True" />
     <Topic id="f625ad22-7dbf-47b5-a26a-49759ca674c4" visible="True" />
   </Topic>
-  <Topic id="7ea5cd94-fa8a-4070-ba20-6d8c3b40d7c3" visible="True" isExpanded="true" isSelected="true">
+  <Topic id="7ea5cd94-fa8a-4070-ba20-6d8c3b40d7c3" visible="True" isExpanded="true">
     <Topic id="0207df86-ca35-4e95-a711-6d4725291e40" visible="True" />
     <Topic id="87814df5-add9-4307-89a7-4a46a9456eed" visible="True" />
     <Topic id="6fc4dbbe-a274-4221-af50-680db3717693" visible="True" />
@@ -24,6 +24,7 @@
   </Topic>
   <Topic id="a1b468b7-7c76-469f-a514-784b6fb8f8f3" visible="True" />
   <Topic id="8885fe94-537b-45a2-84e9-112fa9c976ff" visible="True" isExpanded="true">
+    <Topic id="v2026.12.28.0" visible="True" isSelected="true" />
     <Topic id="54933123-5d15-4a68-b3b4-53e6a583ee01" visible="True" />
     <Topic id="d1d9a1d2-7495-457e-9095-880ab00515a3" visible="True" />
     <Topic id="3ebeed58-ecb5-475f-93c1-c9e0098ac5a0" visible="True" />

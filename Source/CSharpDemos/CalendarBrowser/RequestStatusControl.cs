@@ -28,7 +28,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This is used to edit the Request Status property collection
 	/// </summary>
-	public partial class RequestStatusControl : EWSoftware.PDI.Windows.Forms.BrowseControl
+	internal sealed partial class RequestStatusControl : EWSoftware.PDI.Windows.Forms.BrowseControl
 	{
         #region Constructor
         //=====================================================================
@@ -85,7 +85,7 @@ namespace CalendarBrowser
         {
             this.ErrorProvider.Clear();
 
-            RequestStatusPropertyCollection requests = (RequestStatusPropertyCollection)this.BindingSource.DataSource;
+            RequestStatusPropertyCollection requests = (RequestStatusPropertyCollection)this.BindingSource.DataSource!;
 
             foreach(RequestStatusProperty status in requests)
             {

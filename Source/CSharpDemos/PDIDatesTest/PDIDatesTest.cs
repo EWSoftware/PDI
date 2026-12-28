@@ -2,8 +2,8 @@
 // System  : EWSoftware PDI Demonstration Applications
 // File    : PDIDatesTest.cs
 // Author  : Eric Woodruff  (Eric@EWoodruff.us)
-// Updated : 01/04/2025
-// Note    : Copyright 2003-2025, Eric Woodruff, All rights reserved
+// Updated : 12/28/2026
+// Note    : Copyright 2003-2026, Eric Woodruff, All rights reserved
 //
 // This is a console mode application that runs through a few simple configurations to test the basics in the
 // date utility, holiday, and recurrence classes.
@@ -105,10 +105,10 @@ namespace PDIDatesTest
 
             // Test DateUtils.DateFromWeek(), DateUtils.WeeksInYear(), and DateUtils.WeekFromDate()
             DateTime weekFrom, weekTo;
-            int year;
-
-            Console.WriteLine("Week start = Monday");
             DayOfWeek dow = DayOfWeek.Monday;
+            int year, weekCheck;
+
+            Console.WriteLine($"Week start = {dow}");
 
             for(year = yearFrom; year <= yearTo; year++)
             {
@@ -118,9 +118,12 @@ namespace PDIDatesTest
                     {
                         weekFrom = DateUtils.DateFromWeek(year, idx, dow, 0);
                         weekTo = DateUtils.DateFromWeek(year, idx, dow, 6);
+                        weekCheck = DateUtils.WeekFromDate(weekFrom, dow);
 
-                        Console.WriteLine("{0} Week {1}: {2:d} - {3:d}  {4}", year, idx, weekFrom, weekTo,
-                            DateUtils.WeekFromDate(weekFrom.AddDays(3), dow));
+                        Console.WriteLine("{0} Week {1}: {2:d} - {3:d}  {4}", year, idx, weekFrom, weekTo, weekCheck);
+
+                        if(weekCheck != DateUtils.WeekFromDate(weekFrom.AddDays(6), dow))
+                            throw new InvalidOperationException("Week 53 mismatch for days in next year");
                     }
                 }
 

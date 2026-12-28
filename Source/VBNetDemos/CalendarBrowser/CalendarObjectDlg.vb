@@ -18,6 +18,8 @@
 ' 05/25/2007  EFW  Converted for use with .NET 2.0
 '================================================================================================================
 
+#Disable Warning CA2263
+
 Imports System.Globalization
 
 Imports EWSoftware.PDI
@@ -152,15 +154,15 @@ Public Partial Class CalendarObjectDlg
     ''' </summary>
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event parameters</param>
-    Private Sub CalendarObjectDlg_Closing(sender As Object, _
-      e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+    Private Sub CalendarObjectDlg_Closing(sender As Object,
+      e As FormClosingEventArgs) Handles MyBase.FormClosing
         Dim d As Duration
         Dim latitude, longitude As Double
 
         ' Ignore on cancel
         If Me.DialogResult = System.Windows.Forms.DialogResult.Cancel Then
             Return
-        End if
+        End If
 
         epErrors.Clear()
 
@@ -207,7 +209,7 @@ Public Partial Class CalendarObjectDlg
             End If
         End If
 
-        If ucRequestStatus.Enabled AndAlso  Not ucRequestStatus.ValidateItems() Then
+        If ucRequestStatus.Enabled AndAlso Not ucRequestStatus.ValidateItems() Then
             tabInfo.SelectedTab = pgMisc
             ucRequestStatus.Focus()
             e.Cancel = True

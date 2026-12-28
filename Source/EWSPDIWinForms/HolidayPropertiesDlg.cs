@@ -2,8 +2,8 @@
 // System  : EWSoftware.PDI Windows Forms Controls
 // File    : HolidayPropertiesDlg.cs
 // Author  : Eric Woodruff  (Eric@EWoodruff.us)
-// Updated : 01/02/2025
-// Note    : Copyright 2003-2025, Eric Woodruff, All rights reserved
+// Updated : 12/28/2026
+// Note    : Copyright 2003-2026, Eric Woodruff, All rights reserved
 //
 // This is used to add or edit holiday object information
 //
@@ -18,6 +18,7 @@
 //===============================================================================================================
 
 using System;
+using System.ComponentModel;
 using System.Windows.Forms;
 
 namespace EWSoftware.PDI.Windows.Forms
@@ -25,7 +26,7 @@ namespace EWSoftware.PDI.Windows.Forms
 	/// <summary>
 	/// This form is used to add or edit holiday object information.
 	/// </summary>
-	public partial class HolidayPropertiesDlg : System.Windows.Forms.Form
+	public partial class HolidayPropertiesDlg : Form
 	{
         #region Private data members
         //=====================================================================
@@ -42,6 +43,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// </summary>
         /// <exception cref="ArgumentNullException">This is thrown if the holiday information property is set to
         /// null.</exception>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Holiday HolidayInfo
         {
             get => holiday;
@@ -111,7 +113,7 @@ namespace EWSoftware.PDI.Windows.Forms
         /// <summary>
         /// Perform validation and store the changes
         /// </summary>
-        private void HolidayPropertiesDlg_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        private void HolidayPropertiesDlg_FormClosing(object sender, FormClosingEventArgs e)
         {
             // Ignore on cancel
             if(this.DialogResult == DialogResult.Cancel)
@@ -121,11 +123,7 @@ namespace EWSoftware.PDI.Windows.Forms
             epErrors.Clear();
 
             if(udcMinimumYear.Value > udcMaximumYear.Value)
-            {
-                decimal tempYear = udcMinimumYear.Value;
-                udcMinimumYear.Value = udcMaximumYear.Value;
-                udcMaximumYear.Value = tempYear;
-            }
+                (udcMaximumYear.Value, udcMinimumYear.Value) = (udcMinimumYear.Value, udcMaximumYear.Value);
 
             // We must have a description
             if(txtDescription.Text.Length == 0)

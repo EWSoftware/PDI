@@ -19,6 +19,7 @@
 //===============================================================================================================
 
 using System;
+using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -30,7 +31,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This form is used for editing time zone information.
 	/// </summary>
-	public partial class TimeZoneListDlg : Form
+	internal sealed partial class TimeZoneListDlg : Form
 	{
         #region Private data members
         //=====================================================================
@@ -45,11 +46,13 @@ namespace CalendarBrowser
         /// <summary>
         /// Get or set the currently loaded calendar
         /// </summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public VCalendar? CurrentCalendar { get; set; }
 
         /// <summary>
         /// Set or get the modified state
         /// </summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Modified { get; set; }
 
         #endregion
@@ -189,7 +192,7 @@ namespace CalendarBrowser
 
             using var dlg = new VTimeZoneDlg();
             
-            string timeZoneId = (string)dgvCalendar[0, dgvCalendar.CurrentCellAddress.Y].Value;
+            string timeZoneId = (string)dgvCalendar[0, dgvCalendar.CurrentCellAddress.Y].Value!;
             dlg.SetValues(VCalendar.TimeZones[timeZoneId]!);
 
             if(dlg.ShowDialog() == DialogResult.OK)
@@ -217,7 +220,7 @@ namespace CalendarBrowser
 
             StringCollection timeZonesUsed = [];
 
-            string timeZoneId = (string)dgvCalendar[0, dgvCalendar.CurrentCellAddress.Y].Value;
+            string timeZoneId = (string)dgvCalendar[0, dgvCalendar.CurrentCellAddress.Y].Value!;
 
             this.CurrentCalendar?.TimeZonesUsed(timeZonesUsed);
 
@@ -257,7 +260,7 @@ namespace CalendarBrowser
               "calendar?", "Apply Time Zone", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
               MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
-                string timeZoneId = (string)dgvCalendar[0, dgvCalendar.CurrentCellAddress.Y].Value;
+                string timeZoneId = (string)dgvCalendar[0, dgvCalendar.CurrentCellAddress.Y].Value!;
 
                 this.CurrentCalendar?.ApplyTimeZone(VCalendar.TimeZones[timeZoneId]);
 

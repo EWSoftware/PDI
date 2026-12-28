@@ -34,7 +34,7 @@ namespace vCardBrowser
 	/// <summary>
 	/// This dialog box is used to edit a vCard's properties
 	/// </summary>
-	public partial class VCardPropertiesDlg : System.Windows.Forms.Form
+	internal sealed partial class VCardPropertiesDlg : System.Windows.Forms.Form
 	{
         #region Constructor
         //=====================================================================
@@ -154,7 +154,7 @@ namespace vCardBrowser
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event parameters</param>
-        private void VCardPropertiesDlg_Closing(object sender, CancelEventArgs e)
+        private void VCardPropertiesDlg_FormClosing(object sender, FormClosingEventArgs e)
         {
             // Ignore on cancel
             if(this.DialogResult == DialogResult.Cancel)
@@ -321,18 +321,18 @@ namespace vCardBrowser
 
             // Addresses
             vCard.Addresses.Clear();
-            vCard.Addresses.CloneRange((AddressPropertyCollection)ucAddresses.BindingSource.DataSource);
+            vCard.Addresses.CloneRange((AddressPropertyCollection)ucAddresses.BindingSource.DataSource!);
 
             // Labels
             vCard.Labels.Clear();
-            vCard.Labels.CloneRange((LabelPropertyCollection)ucLabels.BindingSource.DataSource);
+            vCard.Labels.CloneRange((LabelPropertyCollection)ucLabels.BindingSource.DataSource!);
 
             // Phone/E-Mail
             vCard.Telephones.Clear();
-            vCard.Telephones.CloneRange((TelephonePropertyCollection)ucPhones.BindingSource.DataSource);
+            vCard.Telephones.CloneRange((TelephonePropertyCollection)ucPhones.BindingSource.DataSource!);
 
             vCard.EMailAddresses.Clear();
-            vCard.EMailAddresses.CloneRange((EMailPropertyCollection)ucEMail.BindingSource.DataSource);
+            vCard.EMailAddresses.CloneRange((EMailPropertyCollection)ucEMail.BindingSource.DataSource!);
 
             // Work
             vCard.Organization.Name = txtOrganization.Text;

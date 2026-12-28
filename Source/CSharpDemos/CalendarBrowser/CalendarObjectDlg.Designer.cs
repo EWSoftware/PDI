@@ -791,7 +791,7 @@ namespace CalendarBrowser
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "CalendarObjectDlg";
-            this.Closing += new System.ComponentModel.CancelEventHandler(this.CalendarObjectDlg_Closing);
+            this.FormClosing += this.CalendarObjectDlg_FormClosing;
             this.tabInfo.ResumeLayout(false);
             this.pgGeneral.ResumeLayout(false);
             this.pgGeneral.PerformLayout();

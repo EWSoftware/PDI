@@ -170,8 +170,8 @@ Public Partial Class VCardBrowserForm
     ''' </summary>
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event arguments</param>
-    Private Sub VCardBrowserForm_Closing(ByVal sender As Object, _
-      ByVal e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+    Private Sub VCardBrowserForm_Closing(ByVal sender As Object,
+      ByVal e As FormClosingEventArgs) Handles MyBase.FormClosing
         If wasModified = True AndAlso MessageBox.Show("Do you want to discard your changes to the current vCards?",
           "Discard Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) =
           System.Windows.Forms.DialogResult.No Then

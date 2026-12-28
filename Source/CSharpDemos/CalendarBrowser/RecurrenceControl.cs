@@ -33,7 +33,7 @@ namespace CalendarBrowser
 	/// <summary>
 	/// This is used to edit the recurrence rules and dates property collections of a recurring object
 	/// </summary>
-	public partial class RecurrenceControl : System.Windows.Forms.UserControl
+	internal sealed partial class RecurrenceControl : System.Windows.Forms.UserControl
 	{
         #region Private data members
         //=====================================================================

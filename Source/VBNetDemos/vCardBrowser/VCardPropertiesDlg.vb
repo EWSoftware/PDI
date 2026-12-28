@@ -135,7 +135,7 @@ Partial Public Class VCardPropertiesDlg
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event parameters</param>
     Private Sub VCardPropertiesDlg_Closing(ByVal sender As Object,
-      ByVal e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+      ByVal e As FormClosingEventArgs) Handles MyBase.FormClosing
         Dim latitude, longitude As Double
 
         ' Ignore on cancel

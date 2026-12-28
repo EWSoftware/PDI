@@ -31,7 +31,7 @@ namespace PDIWinFormsTest
 	/// <summary>
 	/// This form is used to test recurrence generation within an iCalendar component
 	/// </summary>
-	public partial class EventRecurTestForm : System.Windows.Forms.Form
+	internal sealed partial class EventRecurTestForm : System.Windows.Forms.Form
 	{
         #region Constructor
         //=====================================================================
@@ -90,7 +90,7 @@ namespace PDIWinFormsTest
         /// </summary>
         /// <param name="sender">The sender of the event</param>
         /// <param name="e">The event arguments</param>
-        private void EventRecurTestForm_Closing(object sender, CancelEventArgs e)
+        private void EventRecurTestForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             VCalendar.TimeZones.Clear();
         }

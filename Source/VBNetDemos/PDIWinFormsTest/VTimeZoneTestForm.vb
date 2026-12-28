@@ -121,8 +121,8 @@ Public Partial Class VTimeZoneTestForm
     ''' </summary>
     ''' <param name="sender">The sender of the event</param>
     ''' <param name="e">The event arguments</param>
-    Private Sub VTimeZoneTestForm_Closing(ByVal sender As Object, _
-      ByVal e As System.ComponentModel.CancelEventArgs) Handles MyBase.Closing
+    Private Sub VTimeZoneTestForm_Closing(ByVal sender As Object,
+      ByVal e As FormClosingEventArgs) Handles MyBase.FormClosing
         ' Clear out the time zone collection so as not to affect any of the other test forms
         VCalendar.TimeZones.Clear()
     End Sub
